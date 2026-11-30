@@ -1,0 +1,143 @@
+
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Employee Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- SEZIONE LOGIN -->
+    <div id="login-section" class="login-container">
+        <div class="login-card">
+            <h2>HR Portal</h2>
+            <p class="subtitle">Accedi al gestionale aziendale</p>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Email Aziendale</label>
+                    <input type="email" id="email" required placeholder="es. laura.bianchi@azienda.it">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-primary">Accedi</button>
+            </form>
+
+            <div id="login-error" class="error-msg"></div>
+        </div>
+    </div>
+
+    <!-- SEZIONE DASHBOARD PRINCIPALE -->
+    <div id="dashboard-section" class="dashboard-container" style="display: none;">
+        <header class="topbar">
+            <div class="logo">🏢 HR Portal</div>
+            <div class="user-info">
+                <span id="user-welcome">Benvenuto</span>
+                <span id="user-badge" class="badge"></span>
+                <button onclick="logout()" class="btn-logout">Esci</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- KPI CARDS FERIE & PERMESSI -->
+            <section class="kpi-grid">
+                <div class="card">
+                    <h3>Ferie Residue</h3>
+                    <p class="kpi-value" id="ferie-residue">-</p>
+                    <span class="kpi-sub" id="ferie-dettaglio">Maturate: - | Usate: -</span>
+                </div>
+                <div class="card">
+                    <h3>Permessi ROL Residui</h3>
+                    <p class="kpi-value" id="permessi-residui">-</p>
+                    <span class="kpi-sub" id="permessi-dettaglio">Maturati: - | Usati: -</span>
+                </div>
+                <div class="card">
+                    <h3>Anzianità Aziendale</h3>
+                    <p class="kpi-value" id="anzianita-val">-</p>
+                    <span class="kpi-sub" id="data-assunzione-val">Assunzione: -</span>
+                </div>
+            </section>
+
+            <!-- SEZIONE TIMBRATURA & RICHIESTE -->
+            <div class="grid-2cols">
+                <!-- Timbrature -->
+                <div class="card">
+                    <h3>⏱️ Timbratura Presenze</h3>
+                    <div class="timbra-box">
+                        <select id="modalita-timbratura">
+                            <option value="UFFICIO">Ufficio</option>
+                            <option value="SMART_WORKING">Smart Working</option>
+                            <option value="TRASFERTA">Trasferta</option>
+                        </select>
+                        <button onclick="timbraEntrata()" class="btn-success">Timbra Entrata</button>
+                    </div>
+                    <div id="ultima-timbratura" class="mt-2"></div>
+                </div>
+
+                <!-- Nuova Richiesta Assenza -->
+                <div class="card">
+                    <h3>📅 Richiedi Ferie / Permesso</h3>
+                    <form id="richiesta-form" onsubmit="inviaRichiesta(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Tipo</label>
+                                <select id="tipo-richiesta">
+                                    <option value="FERIE">Ferie</option>
+                                    <option value="PERMESSO_ROL">Permesso ROL</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Ore Totali</label>
+                                <input type="number" step="0.5" id="ore-totali" required placeholder="es. 8">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Data Inizio</label>
+                                <input type="datetime-local" id="data-inizio" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Data Fine</label>
+                                <input type="datetime-local" id="data-fine" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Motivazione</label>
+                            <input type="text" id="motivazione" placeholder="Motivo della richiesta...">
+                        </div>
+                        <button type="submit" class="btn-primary">Invia Richiesta</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TABELLA RICHIESTE -->
+            <div class="card mt-4">
+                <h3>📜 Storico Richieste Assenza</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Periodo</th>
+                                <th>Ore</th>
+                                <th>Motivazione</th>
+                                <th>Stato</th>
+                            </tr>
+                        </thead>
+                        <tbody id="richieste-tbody">
+                            <!-- Popolato da JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

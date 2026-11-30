@@ -1,0 +1,12 @@
+# Database MySQL
+spring.datasource.url=jdbc:mysql://localhost:3306/hr_employee_portal?useSSL=false&serverTimezone=Europe/Rome&allowPublicKeyRetrieval=true
+spring.datasource.username=root
+spring.datasource.password=TUAPASSWORD
+
+# JPA / Hibernate
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.format_sql=true
+
+
+
