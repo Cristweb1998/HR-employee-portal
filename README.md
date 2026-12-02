@@ -1,4 +1,4 @@
-$readme = @'
+
 # HR Employee Portal
 
 Applicazione web full-stack per la gestione delle risorse umane e del portale dipendenti, progettata per centralizzare anagrafiche, timbrature, richieste di assenza e comunicazioni aziendali in un'unica interfaccia intuitiva.
